@@ -38,42 +38,49 @@ export const faculties: Faculty[] = [
 export const students: Student[] = [
   // Coordinator
   {
-    name: "Ravi Ranjan Sharma",
+    name: "Abishek Chetty",
     role: "Student Coordinator",
     class: "Centre for Peace Praxis",
-    image: "/assets/studentcoordinator.jpg",
+    image: "/assets/abishek_chetty.jpg",
     isCoordinator: true
   },
-  // Core Committee Members
   {
-    name: "Member Name 1",
-    role: "Core Committee",
-    class: "CLASS PLACEHOLDER",
+    name: "Elisa Chrisilda Joy",
+    role: "Student Coordinator",
+    class: "Centre for Peace Praxis",
+    image: "",
+    isCoordinator: true
+  },
+  // Core Team Heads
+  {
+    name: "Shivang Sharma",
+    role: "Head of Logistics",
+    class: "Centre for Peace Praxis",
+    image: "/assets/shivang_sharma.jpg"
+  },
+  {
+    name: "Souvik Roy",
+    role: "Head of Documentation",
+    class: "Centre for Peace Praxis",
     image: ""
   },
   {
-    name: "Member Name 2",
-    role: "Core Committee",
-    class: "CLASS PLACEHOLDER",
-    image: ""
+    name: "Priyadarshini S",
+    role: "Head of Events & Guest Relations",
+    class: "Centre for Peace Praxis",
+    image: "/assets/priyadarshini_s.jpg"
   },
   {
-    name: "Member Name 3",
-    role: "Core Committee",
-    class: "CLASS PLACEHOLDER",
-    image: ""
-  },
-  {
-    name: "Member Name 4",
-    role: "Core Committee",
-    class: "CLASS PLACEHOLDER",
+    name: "Naveen Kumar S",
+    role: "Head of Media",
+    class: "Centre for Peace Praxis",
     image: ""
   },
   // Web Developers
   {
     name: "SURYACHALAM V M",
     role: "Web Developer",
-    class: "2BScCM",
+    class: "4BScCM",
     image: "/assets/suryachalam.jpg",
     linkedin: "https://www.linkedin.com/in/suryachalam/",
     github: "https://github.com/sgk18"
@@ -81,50 +88,46 @@ export const students: Student[] = [
   {
     name: "DHINESH KARTHIK R",
     role: "Web Developer",
-    class: "2BScCM",
-    image: "/assets/dhinesh_karthik.jpg",
+    class: "4BScCM",
+    image: "/assets/dhinesh_karthik_v3.png",
     linkedin: "https://www.linkedin.com/in/dhineshkarthik2007/",
     github: "https://github.com/DhineshkarthikR"
   },
   {
     name: "BHARGAV SHREE RAJ G",
     role: "Web Developer",
-    class: "2BScCM",
+    class: "4BScCM",
     image: "/assets/bhargav_shree_raj.jpg",
     linkedin: "https://www.linkedin.com/in/bhargav-shree-raj-g-9223473a9/",
     github: "https://github.com/Bhargav120606"
-  },
-  {
-    name: "REGALAGADDA UDAY KUMAR YADHAV",
-    role: "Web Developer",
-    class: "2BScCM",
-    image: "",
-    linkedin: "https://www.linkedin.com/in/regalagadda-uday-kumar-yadav-485b5b386/",
-    github: "https://github.com/udhayyadhav22-cmd"
-  },
-  {
-    name: "NIMISHAMBHA A M",
-    role: "Web Developer",
-    class: "4BCA B",
-    image: "",
-    linkedin: "https://www.linkedin.com/in/nimishambha-a-m-300868315/",
-    github: "https://github.com/Nimisha-hub/"
-  },
-  {
-    name: "JERIN BINU",
-    role: "Web Developer",
-    class: "2BScCM",
-    image: "",
-    linkedin: "https://www.linkedin.com/in/jerin-binu-2828b7303/",
-    github: "https://github.com/jerin7157"
   }
 ];
 
-export const alumni = [
-  { name: "Alumni One", image: "https://ui-avatars.com/api/?name=Alumni+One&background=2a9d8f&color=fff&size=512" },
-  { name: "Alumni Two", image: "https://ui-avatars.com/api/?name=Alumni+Two&background=e76f51&color=fff&size=512" },
-  { name: "Alumni Three", image: "https://ui-avatars.com/api/?name=Alumni+Three&background=1a5f7a&color=fff&size=512" },
-  { name: "Alumni Four", image: "https://ui-avatars.com/api/?name=Alumni+Four&background=264653&color=fff&size=512" },
-  { name: "Alumni Five", image: "https://ui-avatars.com/api/?name=Alumni+Five&background=a8dadc&color=fff&size=512" },
-  { name: "Alumni Six", image: "https://ui-avatars.com/api/?name=Alumni+Six&background=6c757d&color=fff&size=512" }
+export const fellows: Student[] = [
+  { name: "Ravi Ranjan Sharma", role: "Fellow", class: "", image: "" },
+  { name: "Shiv Shukla", role: "Fellow", class: "", image: "" }
+];
+
+export const coreCommittee: Student[] = [
+  { name: "Shaik Umme Kulsum", role: "Core Member", class: "", image: "" },
+  { name: "Lavanya Sondhi", role: "Core Member", class: "", image: "" },
+  { name: "Shivangi Bisht", role: "Core Member", class: "", image: "" },
+  { name: "Ananya Ghosh", role: "Core Member", class: "", image: "" },
+  { name: "Vardaan Sharma", role: "Core Member", class: "", image: "" },
+  { name: "Mehta Prasoon", role: "Core Member", class: "", image: "" },
+  { name: "Mahek Prajapat K.", role: "Core Member", class: "", image: "" },
+  { name: "Aarav Kansara", role: "Core Member", class: "", image: "" },
+  { name: "Varnika Bali", role: "Core Member", class: "", image: "" },
+  { name: "Vidhi Agarwal", role: "Core Member", class: "", image: "" },
+  { name: "Shreya Bose", role: "Core Member", class: "", image: "" },
+  { name: "Venu Madhav Mannem", role: "Core Member", class: "", image: "" },
+  { name: "Madhumitha Ramachandran", role: "Core Member", class: "", image: "" },
+  { name: "Jisha Rani A S", role: "Core Member", class: "", image: "" },
+  { name: "Elisha Pamel King", role: "Core Member", class: "", image: "" },
+  { name: "Swathi Sumod", role: "Core Member", class: "", image: "" },
+  { name: "Khushi Gupta", role: "Core Member", class: "", image: "" },
+  { name: "A. Sathwik Raja Bose", role: "Core Member", class: "", image: "" },
+  { name: "Upamanyu Lahiri", role: "Core Member", class: "", image: "" },
+  { name: "Apoorv Shrivastava", role: "Core Member", class: "", image: "" },
+  { name: "Lerissa Thomas", role: "Core Member", class: "", image: "" }
 ];

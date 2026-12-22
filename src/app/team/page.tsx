@@ -7,17 +7,15 @@ import { Footer } from "@/components/layout/Footer";
 import { Card, CardContent } from "@/components/ui/Card";
 import { User, ExternalLink } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/BrandIcons";
-import { faculties, students, alumni } from "@/constants/community";
+import { faculties, students, fellows, coreCommittee } from "@/constants/community";
 
 const CATEGORIES = [
   "Faculty Advisors",
-  "Students & Volunteers",
-  "Alumni Network"
+  "Student Core Team"
 ];
 
 export default function TeamPage() {
   const [activeCategory, setActiveCategory] = useState("Faculty Advisors");
-  const [aspectRatio, setAspectRatio] = useState<number>(4 / 3);
 
   // Get initial letters for fallback avatar
   const getInitials = (name: string) => {
@@ -34,11 +32,7 @@ export default function TeamPage() {
       <Header />
       <main className="flex-grow pt-[97px] bg-[#fcfcfc]">
         {/* Page Header */}
-        <section
-          className="relative w-full flex flex-col justify-center items-center px-6 text-center text-white overflow-hidden isolate min-h-[300px]"
-          style={{ aspectRatio: aspectRatio }}
-        >
-          {/* Main image: resizes dynamically to fit aspect ratio */}
+        <section className="relative w-full flex flex-col justify-center items-center py-14 sm:py-16 px-6 text-center text-white overflow-hidden isolate">
           <div className="absolute inset-0 -z-10">
             <Image
               src="/assets/volunteer_group.jpg"
@@ -46,12 +40,6 @@ export default function TeamPage() {
               fill
               className="object-cover object-center"
               priority
-              onLoad={(e) => {
-                const img = e.target as HTMLImageElement;
-                if (img.naturalWidth && img.naturalHeight) {
-                  setAspectRatio(img.naturalWidth / img.naturalHeight);
-                }
-              }}
             />
           </div>
           {/* Gradient overlay for text contrast */}
@@ -151,11 +139,11 @@ export default function TeamPage() {
             </div>
           )}
 
-          {activeCategory === "Students & Volunteers" && (
+          {activeCategory === "Student Core Team" && (
             <div className="space-y-12">
               <div className="text-center max-w-xl mx-auto">
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-dark mb-2">
-                  Student Team & Volunteers
+                  Student Core Team
                 </h2>
                 <p className="text-sm text-gray-text">The core force designing, running, and managing the praxis activities.</p>
                 <div className="h-1 bg-accent w-12 mx-auto mt-4" />
@@ -164,7 +152,7 @@ export default function TeamPage() {
               {/* Student Coordinators */}
               {students.filter(s => s.isCoordinator).length > 0 && (
                 <div className="space-y-6">
-                  <span className="block text-center text-xs font-bold uppercase tracking-widest text-accent">
+                  <span className="block text-center text-base sm:text-lg font-display font-bold uppercase tracking-wider text-accent">
                     Leadership & Coordination
                   </span>
                   <div className="flex flex-wrap gap-8 justify-center">
@@ -226,111 +214,94 @@ export default function TeamPage() {
                 </div>
               )}
 
-              {/* Committee Members & Web Developers */}
-              <div className="space-y-6 pt-8 border-t border-black/5">
-                <span className="block text-center text-xs font-bold uppercase tracking-widest text-accent">
-                  Committee & Working Groups
-                </span>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                  {students.filter(s => !s.isCoordinator).map((s, idx) => (
-                    <Card key={idx} className="hover:-translate-y-2 transition-all duration-300 flex flex-col h-full justify-between border border-black/5">
-                      <div>
-                        <div className="h-56 bg-light overflow-hidden relative">
-                          {s.image ? (
-                            <Image
-                              src={s.image}
-                              alt={s.name}
-                              fill
-                              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                              className="object-cover"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
-                              <span className="font-display font-extrabold text-2xl text-gray-400">
-                                {getInitials(s.name)}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                        <CardContent className="p-5 text-center">
-                          <h4 className="font-display font-bold text-dark text-base mb-1 truncate" title={s.name}>
-                            {s.name}
-                          </h4>
-                          <p className="text-xs font-semibold text-accent truncate">{s.role || "Volunteer"}</p>
-                          <p className="text-[10px] text-gray-400 mt-1 truncate">{s.class}</p>
-                        </CardContent>
-                      </div>
+              {/* Core Team Heads & Web Developers */}
+              {[
+                {
+                  title: "Core Team Heads",
+                  items: students.filter(s => !s.isCoordinator && s.role !== "Web Developer"),
+                },
+                {
+                  title: "Web Developers",
+                  items: students.filter(s => s.role === "Web Developer"),
+                },
+                {
+                  title: "Fellows",
+                  items: fellows,
+                },
+                {
+                  title: "Core Committee",
+                  items: coreCommittee,
+                },
+              ].map((section) => (
+                <div key={section.title} className="space-y-6 pt-8 border-t border-black/5">
+                  <span className="block text-center text-base sm:text-lg font-display font-bold uppercase tracking-wider text-accent">
+                    {section.title}
+                  </span>
 
-                      {/* Footer Social link area */}
-                      {(s.linkedin || s.github) && (
-                        <div className="flex justify-center gap-3 pb-5 pt-2 border-t border-black/[0.03]">
-                          {s.linkedin && (
-                            <a
-                              href={s.linkedin}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-gray-500 hover:text-primary transition-colors"
-                            >
-                              <Linkedin className="w-4 h-4" />
-                            </a>
-                          )}
-                          {s.github && (
-                            <a
-                              href={s.github}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-gray-500 hover:text-primary transition-colors"
-                            >
-                              <Github className="w-4 h-4" />
-                            </a>
-                          )}
+                  <div className="flex flex-wrap justify-center gap-8">
+                    {section.items.map((s, idx) => (
+                      <Card key={idx} className="w-full sm:w-[calc(50%-1rem)] md:w-[calc(33.333%-1.34rem)] lg:w-[calc(25%-1.5rem)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between border border-black/5">
+                        <div>
+                          <div className="h-56 bg-light overflow-hidden relative">
+                            {s.image ? (
+                              <Image
+                                src={s.image}
+                                alt={s.name}
+                                fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                className="object-cover object-top"
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
+                                {s.name ? (
+                                  <span className="font-display font-extrabold text-2xl text-gray-400">
+                                    {getInitials(s.name)}
+                                  </span>
+                                ) : (
+                                  <User size={48} className="text-black/10" />
+                                )}
+                              </div>
+                            )}
+                          </div>
+                          <CardContent className="p-5 text-center">
+                            <h4 className="font-display font-bold text-dark text-base mb-1 truncate min-h-[1.5rem]" title={s.name}>
+                              {s.name}
+                            </h4>
+                            <p className="text-xs font-semibold text-accent truncate">{s.role || "Core Team Head"}</p>
+                            <p className="text-[10px] text-gray-400 mt-1 truncate min-h-[1rem]">{s.class}</p>
+                          </CardContent>
                         </div>
-                      )}
-                    </Card>
-                  ))}
+
+                        {/* Footer Social link area */}
+                        {(s.linkedin || s.github) && (
+                          <div className="flex justify-center gap-3 pb-5 pt-2 border-t border-black/[0.03]">
+                            {s.linkedin && (
+                              <a
+                                href={s.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-500 hover:text-primary transition-colors"
+                              >
+                                <Linkedin className="w-4 h-4" />
+                              </a>
+                            )}
+                            {s.github && (
+                              <a
+                                href={s.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-gray-500 hover:text-primary transition-colors"
+                              >
+                                <Github className="w-4 h-4" />
+                              </a>
+                            )}
+                          </div>
+                        )}
+                      </Card>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </div>
-          )}
-
-          {activeCategory === "Alumni Network" && (
-            <div className="space-y-12">
-              <div className="text-center max-w-xl mx-auto">
-                <h2 className="text-2xl sm:text-3xl font-display font-bold text-dark mb-2">
-                  Alumni Network
-                </h2>
-                <p className="text-sm text-gray-text">Graduated student leaders who continue to support the Centre.</p>
-                <div className="h-1 bg-accent w-12 mx-auto mt-4" />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-                {alumni.map((a, idx) => (
-                  <Card key={idx} className="hover:-translate-y-2 transition-all duration-300 border border-black/5">
-                    <div className="h-56 bg-light overflow-hidden relative">
-                      {a.image ? (
-                        <Image
-                          src={a.image}
-                          alt={a.name}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gray-100 text-gray-400">
-                          <User size={48} className="text-black/10" />
-                        </div>
-                      )}
-                    </div>
-                    <CardContent className="p-5 text-center">
-                      <h4 className="font-display font-bold text-dark text-base mb-1 truncate" title={a.name}>
-                        {a.name}
-                      </h4>
-                      <p className="text-xs font-semibold text-accent">Alumni Member</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+              ))}
             </div>
           )}
         </section>

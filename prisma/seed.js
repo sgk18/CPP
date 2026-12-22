@@ -56,10 +56,17 @@ const TEAM_MEMBERS = [
     github: ""
   },
   {
-    name: "Ravi Ranjan Sharma",
+    name: "Abishek Chetty",
     role: "Student Coordinator",
-    imageUrl: "/assets/studentcoordinator.jpg",
-    linkedin: "https://linkedin.com/in/ravi-ranjan",
+    imageUrl: "/assets/abishek_chetty.jpg",
+    linkedin: "",
+    github: ""
+  },
+  {
+    name: "Elisa Chrisilda Joy",
+    role: "Student Coordinator",
+    imageUrl: "",
+    linkedin: "",
     github: ""
   },
 ];
@@ -113,13 +120,12 @@ const EXCLUDED_FILES = [
   "story_wheel_poster.jpg",
   "bridging_hearts_poster.jpeg",
   "bhargav_shree_raj.jpg",
-  "dhinesh_karthik.jpg",
+  "dhinesh_karthik_v3.png",
   "directors_photo.jpg",
   "dr_abilash_k.jpg",
   "dr_padmakumar_mm.jpg",
   "dr_priya_vinod.jpg",
-  "ravi ranjan.jpeg",
-  "studentcoordinator.jpg",
+  "abishek_chetty.jpg",
   "suryachalam.jpg",
   "speaker_image.jpg",
   "bridging_hearts.png"
@@ -153,7 +159,7 @@ function categorizeImage(url, filename, index) {
   } else if (lower.includes("orientation_workshop")) {
     album = "Workshops";
     caption = "Orientation Workshop Session";
-  } else if (lower.includes("studentcoordinator") || lower.includes("suryachalam") || lower.includes("ravi ranjan")) {
+  } else if (lower.includes("abishek_chetty") || lower.includes("suryachalam")) {
     album = "Leadership";
     caption = "CPP Team Coordinator";
   } else if (lower.includes("volunteer")) {

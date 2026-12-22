@@ -19,12 +19,13 @@ const EVENTS = [
 
 const VOLUNTEERS = [
   { name: "Dr. Padmakumar MM", role: "Director", department: "Leadership", email: "director@cpp.in", phone: "", status: "active", image_url: "/assets/peaceaxis_image5.jpg", joined_date: "2023-01-01" },
-  { name: "Ravi Ranjan Sharma", role: "Student Coordinator", department: "Coordination", email: "ravi@cpp.in", phone: "", status: "active", image_url: "/assets/studentcoordinator.jpg", joined_date: "2023-06-01" },
+  { name: "Abishek Chetty", role: "Student Coordinator", department: "Coordination", email: "abishek@cpp.in", phone: "", status: "active", image_url: "/assets/abishek_chetty.jpg", joined_date: "2023-06-01" },
+  { name: "Elisa Chrisilda Joy", role: "Student Coordinator", department: "Coordination", email: "elisa@cpp.in", phone: "", status: "active", image_url: "", joined_date: "2023-06-01" },
 ];
 
 const TESTIMONIALS = [
   { name: "Dr. Padmakumar MM", role: "Director, CPP", content: "Peace is hard-earned, intentional, and sustained through listening, inclusion, and hope.", avatar_url: "/assets/peaceaxis_image5.jpg", status: "approved" },
-  { name: "Ravi Ranjan Sharma", role: "Student Coordinator", content: "This program transformed how I see conflict resolution and community building.", avatar_url: "/assets/studentcoordinator.jpg", status: "approved" },
+  { name: "Abishek Chetty", role: "Student Coordinator", content: "This program transformed how I see conflict resolution and community building.", avatar_url: "/assets/abishek_chetty.jpg", status: "approved" },
   { name: "Workshop Participant", role: "Psychosocial Workshop", content: "The resilience workshop gave me tools I use every day. Truly life-changing.", avatar_url: "", status: "pending" },
 ];
 

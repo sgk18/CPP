@@ -24,7 +24,8 @@ import {
   Calendar,
   Clock,
   MapPin,
-  Users
+  Users,
+  User
 } from "lucide-react";
 
 // Default content for Site Builder
@@ -115,9 +116,12 @@ const DEFAULT_CONTENT = {
   coordinator1Name: "Dr. Padmakumar MM",
   coordinator1Role: "Director, Centre for Peace Praxis",
   coordinator1Image: "/assets/peaceaxis_image5.jpg",
-  coordinator2Name: "Ravi Ranjan Sharma",
+  coordinator2Name: "Abishek Chetty",
   coordinator2Role: "Student Coordinator, Centre for Peace Praxis",
-  coordinator2Image: "/assets/studentcoordinator.jpg",
+  coordinator2Image: "/assets/abishek_chetty.jpg",
+  coordinator3Name: "Elisa Chrisilda Joy",
+  coordinator3Role: "Student Coordinator, Centre for Peace Praxis",
+  coordinator3Image: "",
   volunteerFormLink: "https://docs.google.com/forms/d/e/1FAIpQLScmjweCQfwquN_aHSy9Tz_DkvodQwyqULN-3AQ19-SfWxP2Lw/viewform?usp=sf_link"
 };
 
@@ -589,19 +593,45 @@ export default function Home() {
                 </Link>
               </div>
 
-              <div className="flex items-center gap-3 border-t border-white/10 pt-4">
-                <div className="w-12 h-12 rounded-full overflow-hidden bg-white/20 flex-shrink-0 relative">
-                  <Image
-                    src={content.coordinator2Image}
-                    alt={content.coordinator2Name}
-                    fill
-                    sizes="48px"
-                    className="object-cover"
-                  />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-white/10 pt-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-white/20 flex-shrink-0 relative flex items-center justify-center">
+                    {content.coordinator2Image ? (
+                      <Image
+                        src={content.coordinator2Image}
+                        alt={content.coordinator2Name}
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <User className="w-6 h-6 text-white/60" />
+                    )}
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">{content.coordinator2Name}</h4>
+                    <p className="text-xs text-white/60">{content.coordinator2Role}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold text-sm">{content.coordinator2Name}</h4>
-                  <p className="text-xs text-white/60">{content.coordinator2Role}</p>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full overflow-hidden bg-white/20 flex-shrink-0 relative flex items-center justify-center">
+                    {content.coordinator3Image ? (
+                      <Image
+                        src={content.coordinator3Image}
+                        alt={content.coordinator3Name}
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <User className="w-6 h-6 text-white/60" />
+                    )}
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">{content.coordinator3Name}</h4>
+                    <p className="text-xs text-white/60">{content.coordinator3Role}</p>
+                  </div>
                 </div>
               </div>
             </div>
