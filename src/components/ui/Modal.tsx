@@ -57,13 +57,13 @@ export const Modal: React.FC<ModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-black/5 bg-light/20">
-          <h3 id="modal-title" className="text-lg font-display font-semibold text-dark">
+        <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-black/5 bg-light/20">
+          <h3 id="modal-title" className="text-base sm:text-lg font-display font-semibold text-dark truncate">
             {title || ""}
           </h3>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-black/5 text-gray-text hover:text-dark transition-colors cursor-pointer"
+            className="p-1.5 rounded-full hover:bg-black/5 text-gray-text hover:text-dark transition-colors cursor-pointer flex-shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -71,7 +71,7 @@ export const Modal: React.FC<ModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto max-h-[80vh]">
+        <div className="p-4 sm:p-6 overflow-y-auto max-h-[80vh]">
           {children}
         </div>
       </div>

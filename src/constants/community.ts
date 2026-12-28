@@ -62,7 +62,7 @@ export const students: Student[] = [
     name: "Souvik Roy",
     role: "Head of Documentation",
     class: "Centre for Peace Praxis",
-    image: ""
+    image: "/assets/souvik_roy.jpg"
   },
   {
     name: "Priyadarshini S",
@@ -74,7 +74,7 @@ export const students: Student[] = [
     name: "Naveen Kumar S",
     role: "Head of Media",
     class: "Centre for Peace Praxis",
-    image: ""
+    image: "/assets/naveen_kumar_s_v2.jpg"
   },
   // Web Developers
   {
@@ -104,8 +104,8 @@ export const students: Student[] = [
 ];
 
 export const fellows: Student[] = [
-  { name: "Ravi Ranjan Sharma", role: "Fellow", class: "", image: "" },
-  { name: "Shiv Shukla", role: "Fellow", class: "", image: "" }
+  { name: "Ravi Ranjan Sharma", role: "Fellow", class: "", image: "/assets/ravi_ranjan_sharma_v2.jpg" },
+  { name: "Shiv Shukla", role: "Fellow", class: "", image: "/assets/shiv_shukla.jpg" }
 ];
 
 export const coreCommittee: Student[] = [

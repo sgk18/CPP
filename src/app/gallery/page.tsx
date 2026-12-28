@@ -46,10 +46,10 @@ export default function Gallery() {
   return (
     <>
       <Header />
-      <main className="flex-grow pt-[97px] bg-[#fcfcfc]">
+      <main className="flex-grow pt-[68px] sm:pt-[97px] bg-[#fcfcfc]">
         {/* Page Header */}
         <section
-          className="relative w-full flex flex-col justify-center items-center px-6 text-center text-white overflow-hidden isolate min-h-[300px]"
+          className="relative w-full flex flex-col justify-center items-center py-14 sm:py-20 px-4 sm:px-6 text-center text-white overflow-hidden isolate min-h-[260px] sm:min-h-[300px]"
           style={{ aspectRatio: aspectRatio }}
         >
           {/* Main image: resizes dynamically to fit aspect ratio */}
@@ -75,24 +75,24 @@ export default function Gallery() {
               backgroundImage: `linear-gradient(135deg, rgba(26, 95, 122, 0.9), rgba(42, 157, 143, 0.85))`
             }}
           />
-          <div className="max-w-4xl mx-auto flex flex-col gap-4">
-            <h1 className="text-4xl sm:text-5xl font-display font-bold text-white tracking-tight">
+          <div className="max-w-4xl mx-auto flex flex-col gap-3 sm:gap-4">
+            <h1 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
               Our Gallery
             </h1>
-            <p className="text-lg text-white/80 font-light max-w-xl mx-auto">
+            <p className="text-base sm:text-lg text-white/80 font-light max-w-xl mx-auto">
               Capturing moments of hope, healing, and community connection.
             </p>
           </div>
         </section>
 
         {/* Album Filters */}
-        <section className="pt-10 px-6 max-w-7xl mx-auto">
+        <section className="pt-8 sm:pt-10 px-4 sm:px-6 max-w-7xl mx-auto">
           <div className="flex flex-wrap gap-2 justify-center">
             {ALBUMS.map(a => (
               <button
                 key={a}
                 onClick={() => setAlbumFilter(a)}
-                className={`text-sm px-4 py-2 rounded-full border font-medium transition-all ${
+                className={`text-xs sm:text-sm px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border font-medium transition-all ${
                   albumFilter === a
                     ? "bg-primary text-white border-primary"
                     : "bg-white border-black/10 text-gray-500 hover:border-primary hover:text-primary"
@@ -105,7 +105,7 @@ export default function Gallery() {
         </section>
 
         {/* Gallery Grid */}
-        <section className="py-10 px-6 max-w-7xl mx-auto">
+        <section className="py-8 sm:py-10 px-4 sm:px-6 max-w-7xl mx-auto">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-24 text-gray-400">
               <Loader2 className="w-8 h-8 animate-spin mb-3" />
@@ -116,12 +116,12 @@ export default function Gallery() {
               <p className="text-sm">No images found in this album.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-8">
               {filtered.map((item) => (
                 <div
                   key={item.id}
                   onClick={() => setSelectedImage(item)}
-                  className="group relative h-80 rounded-2xl overflow-hidden shadow-md shadow-black/[0.03] border border-black/5 bg-light/30 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/[0.08]"
+                  className="group relative h-64 sm:h-80 rounded-2xl overflow-hidden shadow-md shadow-black/[0.03] border border-black/5 bg-light/30 cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/[0.08]"
                 >
                   <Image
                     src={item.thumbnail_url || item.url}

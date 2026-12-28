@@ -232,11 +232,11 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="flex-grow pt-[97px]">
+      <main className="flex-grow pt-[68px] sm:pt-[97px]">
         {/* Hero Section */}
         <section
           id="home"
-          className="relative w-full flex flex-col justify-center items-center px-6 text-center text-white overflow-hidden isolate min-h-[500px]"
+          className="relative w-full flex flex-col justify-center items-center py-16 sm:py-24 px-4 sm:px-6 text-center text-white overflow-hidden isolate min-h-[440px] sm:min-h-[500px]"
           style={{ aspectRatio: heroAspectRatio }}
         >
           {/* Main image: resizes dynamically to fit aspect ratio */}
@@ -266,17 +266,17 @@ export default function Home() {
             <span className="font-display text-xs sm:text-sm font-bold tracking-widest uppercase text-light-blue bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
               Welcome To
             </span>
-            <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
               {content.heroTitle}
             </h1>
-            <p className="text-lg sm:text-xl font-light text-white/90 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-xl font-light text-white/90 leading-relaxed max-w-2xl">
               {content.heroDesc}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
-              <Button variant="accent" size="lg" onClick={() => document.getElementById("volunteer")?.scrollIntoView({ behavior: "smooth" })}>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-2 sm:mt-4 w-full sm:w-auto">
+              <Button variant="accent" size="lg" className="w-full sm:w-auto" onClick={() => document.getElementById("volunteer")?.scrollIntoView({ behavior: "smooth" })}>
                 Join Our Mission
               </Button>
-              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary" onClick={() => document.getElementById("activities")?.scrollIntoView({ behavior: "smooth" })}>
+              <Button variant="outline" size="lg" className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary" onClick={() => document.getElementById("activities")?.scrollIntoView({ behavior: "smooth" })}>
                 View Activities
               </Button>
             </div>
@@ -284,10 +284,10 @@ export default function Home() {
         </section>
 
         {/* Why Us Section */}
-        <section id="why" className="py-24 px-6 bg-white">
+        <section id="why" className="py-14 sm:py-24 px-4 sm:px-6 bg-white">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark mb-4">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-dark mb-4">
                 {content.whyTitle}
               </h2>
               <div className="h-1 bg-accent w-12 mx-auto mb-4" />
@@ -317,42 +317,42 @@ export default function Home() {
         </section>
 
         {/* Stats Section */}
-        <section className="py-16 bg-gradient-to-r from-primary to-dark text-white text-center px-6">
-          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div className="flex flex-col gap-2">
-              <span className="text-4xl sm:text-5xl font-extrabold text-light-blue">{content.stat1Value}</span>
-              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat1Label}</span>
+        <section className="py-12 sm:py-16 bg-gradient-to-r from-primary to-dark text-white text-center px-4 sm:px-6">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+            <div className="flex flex-col gap-1 sm:gap-2">
+              <span className="text-3xl sm:text-5xl font-extrabold text-light-blue">{content.stat1Value}</span>
+              <span className="text-[11px] sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat1Label}</span>
             </div>
-            <div className="flex flex-col gap-2">
-              <span className="text-4xl sm:text-5xl font-extrabold text-light-blue">{content.stat2Value}</span>
-              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat2Label}</span>
+            <div className="flex flex-col gap-1 sm:gap-2">
+              <span className="text-3xl sm:text-5xl font-extrabold text-light-blue">{content.stat2Value}</span>
+              <span className="text-[11px] sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat2Label}</span>
             </div>
-            <div className="flex flex-col gap-2">
-              <span className="text-4xl sm:text-5xl font-extrabold text-light-blue">{content.stat3Value}</span>
-              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat3Label}</span>
+            <div className="flex flex-col gap-1 sm:gap-2">
+              <span className="text-3xl sm:text-5xl font-extrabold text-light-blue">{content.stat3Value}</span>
+              <span className="text-[11px] sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat3Label}</span>
             </div>
-            <div className="flex flex-col gap-2">
-              <span className="text-4xl sm:text-5xl font-extrabold text-light-blue">{content.stat4Value}</span>
-              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat4Label}</span>
+            <div className="flex flex-col gap-1 sm:gap-2">
+              <span className="text-3xl sm:text-5xl font-extrabold text-light-blue">{content.stat4Value}</span>
+              <span className="text-[11px] sm:text-sm font-semibold tracking-wider uppercase text-white/80">{content.stat4Label}</span>
             </div>
           </div>
         </section>
 
         {/* About Section */}
-        <section id="about" className="py-24 px-6 bg-light/30">
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="flex flex-col gap-6">
+        <section id="about" className="py-14 sm:py-24 px-4 sm:px-6 bg-light/30">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center">
+            <div className="flex flex-col gap-5 sm:gap-6">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">{content.aboutBadge}</span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-dark">
                 {content.aboutTitle}
               </h2>
               <div className="h-1 bg-accent w-12" />
-              <div className="text-gray-text text-base sm:text-lg flex flex-col gap-4 leading-relaxed">
+              <div className="text-gray-text text-sm sm:text-lg flex flex-col gap-4 leading-relaxed">
                 <p className="font-semibold text-primary">{content.aboutContent1}</p>
                 <p>{content.aboutContent2}</p>
                 <p>{content.aboutContent3}</p>
               </div>
-              <div className="mt-4">
+              <div className="mt-2 sm:mt-4">
                 <Link href="/about">
                   <Button variant="outline" className="gap-2">
                     Read Our Full Story <ArrowRight className="w-4 h-4" />
@@ -361,8 +361,8 @@ export default function Home() {
               </div>
             </div>
             <div className="relative group">
-              <div className="absolute -inset-4 bg-secondary/10 rounded-3xl -z-10 group-hover:scale-[1.02] transition-transform duration-500" />
-              <div className="relative w-full h-[350px] sm:h-[450px]">
+              <div className="absolute -inset-2 sm:-inset-4 bg-secondary/10 rounded-3xl -z-10 group-hover:scale-[1.02] transition-transform duration-500" />
+              <div className="relative w-full h-[260px] sm:h-[380px] lg:h-[450px]">
                 <Image
                   src="/assets/peaceaxis_image1.jpg"
                   alt="Community building praxis event"
@@ -376,20 +376,20 @@ export default function Home() {
         </section>
 
         {/* Pillars Section */}
-        <section id="pillars" className="py-24 px-6 bg-white">
+        <section id="pillars" className="py-14 sm:py-24 px-4 sm:px-6 bg-white">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">{content.pillarsBadge}</span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark mb-4 mt-2">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-dark mb-4 mt-2">
                 {content.pillarsTitle}
               </h2>
               <div className="h-1 bg-accent w-12 mx-auto mb-4" />
-              <p className="text-gray-text">
+              <p className="text-gray-text text-sm sm:text-base">
                 {content.pillarsDesc}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
               {pillars.map((pillar, idx) => (
                 <div
                   key={idx}
@@ -413,21 +413,21 @@ export default function Home() {
         </section>
 
         {/* Upcoming Events Section */}
-        <section id="upcoming" className="py-24 px-6 bg-light/30">
+        <section id="upcoming" className="py-14 sm:py-24 px-4 sm:px-6 bg-light/30">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">{content.eventsBadge}</span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark mb-4 mt-2">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-dark mb-4 mt-2">
                 {content.eventsTitle}
               </h2>
               <div className="h-1 bg-accent w-12 mx-auto mb-4" />
-              <p className="text-gray-text">
+              <p className="text-gray-text text-sm sm:text-base">
                 {content.eventsDesc}
               </p>
             </div>
 
             {/* Horizontal Scroll or Grid depending on screens */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {sortedEvents.map((evt, idx) => (
                 <Card key={idx} className="flex flex-col h-full hover:-translate-y-2 transition-all duration-300">
                   <div className="h-48 relative overflow-hidden rounded-t-2xl bg-black/5">
@@ -468,20 +468,20 @@ export default function Home() {
         </section>
 
         {/* Activities Catalog Section */}
-        <section id="activities" className="py-24 px-6 bg-white">
+        <section id="activities" className="py-14 sm:py-24 px-4 sm:px-6 bg-white">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">Portfolio</span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark mb-4 mt-2">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-dark mb-4 mt-2">
                 Our Activities
               </h2>
               <div className="h-1 bg-accent w-12 mx-auto mb-4" />
-              <p className="text-gray-text">
+              <p className="text-gray-text text-sm sm:text-base">
                 Engaging, educational, and transformative experiences.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {workshops.slice(0, 6).map((w) => {
                 const galleryImg = w.gallery?.[0] || "/assets/peaceaxis_image1.jpg";
                 const badge = w.badge || "";
@@ -531,7 +531,7 @@ export default function Home() {
         {/* Volunteer Section */}
         <section
           id="volunteer"
-          className="relative w-full flex flex-col justify-center items-center px-6 text-white text-center overflow-hidden isolate min-h-[400px]"
+          className="relative w-full flex flex-col justify-center items-center py-16 sm:py-24 px-4 sm:px-6 text-white text-center overflow-hidden isolate min-h-[400px]"
           style={{ aspectRatio: volunteerAspectRatio }}
         >
           {/* Main image: resizes dynamically to fit aspect ratio */}
@@ -556,16 +556,16 @@ export default function Home() {
               backgroundImage: `linear-gradient(135deg, rgba(26, 95, 122, 0.95), rgba(38, 70, 83, 0.9))`
             }}
           />
-          <div className="max-w-4xl mx-auto flex flex-col items-center gap-8">
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-12 after:h-0.5 after:bg-accent">
+          <div className="max-w-4xl mx-auto flex flex-col items-center gap-6 sm:gap-8 w-full">
+            <h2 className="text-2xl sm:text-4xl font-display font-bold text-white relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:w-12 after:h-0.5 after:bg-accent">
               {content.volunteerTitle}
             </h2>
-            <p className="text-lg leading-relaxed text-white/80 max-w-2xl">
+            <p className="text-sm sm:text-lg leading-relaxed text-white/80 max-w-2xl">
               {content.volunteerDesc}
             </p>
 
             {/* Testimonials Quote */}
-            <div className="w-full max-w-xl bg-white/5 border border-white/10 p-8 rounded-2xl backdrop-blur-sm text-left flex flex-col gap-6">
+            <div className="w-full max-w-xl bg-white/5 border border-white/10 p-5 sm:p-8 rounded-2xl backdrop-blur-sm text-left flex flex-col gap-5 sm:gap-6">
               <p className="text-base italic text-white/90 leading-relaxed font-serif">
                 {content.volunteerQuote}
               </p>
@@ -636,18 +636,19 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 mt-2 sm:mt-4 w-full sm:w-auto">
               <a
                 href={content.volunteerFormLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="w-full sm:w-auto"
               >
-                <Button variant="accent" size="lg" className="gap-2">
+                <Button variant="accent" size="lg" className="gap-2 w-full sm:w-auto">
                   Become a Volunteer <Send className="w-4 h-4" />
                 </Button>
               </a>
-              <Link href="/about#christites">
-                <Button variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary gap-2">
+              <Link href="/about#christites" className="w-full sm:w-auto">
+                <Button variant="outline" size="lg" className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary gap-2">
                   Christites for Peace Details <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>

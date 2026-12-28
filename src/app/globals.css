@@ -47,6 +47,10 @@
 
 /* Custom Base / Global Styles */
 @layer base {
+  html, body {
+    overflow-x: clip;
+  }
+
   body {
     @apply font-sans bg-[#fcfcfc] text-[#333] antialiased scroll-smooth;
   }

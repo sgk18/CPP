@@ -49,10 +49,10 @@ export default function WorkshopReport({ params }: PageProps) {
   return (
     <>
       <Header />
-      <main className="flex-grow pt-[97px] bg-[#fcfcfc]">
+      <main className="flex-grow pt-[68px] sm:pt-[97px] bg-[#fcfcfc]">
         {/* Event Hero */}
         <section 
-          className="relative w-full flex flex-col justify-center items-center px-6 text-center text-white overflow-hidden isolate min-h-[300px]"
+          className="relative w-full flex flex-col justify-center items-center py-14 sm:py-20 px-4 sm:px-6 text-center text-white overflow-hidden isolate min-h-[280px] sm:min-h-[300px]"
           style={{ aspectRatio: aspectRatio }}
         >
           {/* Main image: resizes dynamically to fit aspect ratio */}
@@ -78,31 +78,31 @@ export default function WorkshopReport({ params }: PageProps) {
               backgroundImage: `linear-gradient(rgba(26, 95, 122, 0.85), rgba(42, 157, 143, 0.8))`
             }}
           />
-          <div className="max-w-4xl mx-auto flex flex-col items-center gap-6 animate-fade-in-up">
+          <div className="max-w-4xl mx-auto flex flex-col items-center gap-4 sm:gap-6 animate-fade-in-up">
             <span className="px-4 py-1.5 bg-accent text-white text-xs font-bold uppercase tracking-widest rounded-full shadow-md">
               {workshop.tag || "Workshop"}
             </span>
-            <h1 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-5xl font-display font-bold text-white tracking-tight">
               {workshop.title}
             </h1>
             {workshop.subtitle && (
-              <h2 className="text-xl sm:text-2xl font-display font-light text-light-blue">
+              <h2 className="text-base sm:text-2xl font-display font-light text-light-blue">
                 {workshop.subtitle}
               </h2>
             )}
 
             {/* Event Metadata Blocks */}
-            <div className="flex flex-wrap justify-center gap-4 mt-6">
-              <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-xl backdrop-blur-sm text-sm">
-                <Calendar className="w-4 h-4 text-accent" />
+            <div className="flex flex-wrap justify-center gap-2.5 sm:gap-4 mt-3 sm:mt-6">
+              <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/10 rounded-xl backdrop-blur-sm text-xs sm:text-sm">
+                <Calendar className="w-4 h-4 text-accent flex-shrink-0" />
                 <span>{workshop.date}</span>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-xl backdrop-blur-sm text-sm">
-                <Clock className="w-4 h-4 text-accent" />
+              <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/10 rounded-xl backdrop-blur-sm text-xs sm:text-sm">
+                <Clock className="w-4 h-4 text-accent flex-shrink-0" />
                 <span>{workshop.time || "N/A"}</span>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-xl backdrop-blur-sm text-sm">
-                <MapPin className="w-4 h-4 text-accent" />
+              <div className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/10 rounded-xl backdrop-blur-sm text-xs sm:text-sm">
+                <MapPin className="w-4 h-4 text-accent flex-shrink-0" />
                 <span>{workshop.location || "N/A"}</span>
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function WorkshopReport({ params }: PageProps) {
         </section>
 
         {/* Report Content */}
-        <section className="py-20 px-6 max-w-4xl mx-auto flex flex-col gap-16">
+        <section className="py-12 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto flex flex-col gap-10 sm:gap-16">
           {/* Back to Home Link */}
           <div>
             <Link href="/#activities" className="inline-flex items-center gap-2 text-xs font-bold tracking-wide uppercase text-gray-text hover:text-primary transition-colors">
@@ -120,10 +120,10 @@ export default function WorkshopReport({ params }: PageProps) {
 
           {/* Summary */}
           <div className="flex flex-col gap-4">
-            <h3 className="text-2xl font-display font-bold text-primary relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-10 after:h-0.5 after:bg-accent">
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-primary relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-10 after:h-0.5 after:bg-accent">
               Summary of the Activity
             </h3>
-            <p className="text-gray-text text-base sm:text-lg leading-relaxed text-justify mt-2">
+            <p className="text-gray-text text-[15px] sm:text-lg leading-relaxed text-left sm:text-justify mt-2">
               {workshop.summary || "No summary provided."}
             </p>
           </div>
@@ -145,10 +145,10 @@ export default function WorkshopReport({ params }: PageProps) {
 
           {/* Highlights */}
           <div className="flex flex-col gap-4">
-            <h3 className="text-2xl font-display font-bold text-primary relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-10 after:h-0.5 after:bg-accent">
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-primary relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-10 after:h-0.5 after:bg-accent">
               Highlights of the Activity
             </h3>
-            <p className="text-gray-text text-base sm:text-lg leading-relaxed text-justify mt-2 whitespace-pre-line">
+            <p className="text-gray-text text-[15px] sm:text-lg leading-relaxed text-left sm:text-justify mt-2 whitespace-pre-line">
               {workshop.highlights || "No highlights provided."}
             </p>
           </div>
@@ -221,7 +221,7 @@ export default function WorkshopReport({ params }: PageProps) {
                   {workshop.takeaways.map((takeaway: string, idx: number) => (
                     <li key={idx} className="flex gap-3 items-start">
                       <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span className="text-sm sm:text-base leading-relaxed text-justify text-dark/95">
+                      <span className="text-sm sm:text-base leading-relaxed text-left sm:text-justify text-dark/95">
                         {takeaway}
                       </span>
                     </li>

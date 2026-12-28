@@ -6,14 +6,14 @@ import { Instagram, Linkedin } from "@/components/ui/BrandIcons";
 
 export const Footer: React.FC = () => {
   return (
-    <footer id="contact" className="relative bg-dark text-white pt-20 pb-8 overflow-hidden">
+    <footer id="contact" className="relative bg-dark text-white pt-14 sm:pt-20 pb-8 overflow-hidden">
       {/* Accent Top Border Line */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent via-secondary to-primary" />
 
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 mb-10 sm:mb-16">
         {/* Brand Column */}
-        <div className="flex flex-col gap-6">
-          <div className="font-serif text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight whitespace-nowrap">
+        <div className="flex flex-col gap-5 sm:gap-6">
+          <div className="font-serif text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight sm:whitespace-nowrap">
             Centre for <span className="text-secondary">Peace Praxis</span>
           </div>
           <p className="text-white/60 text-sm leading-relaxed max-w-sm">

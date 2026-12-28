@@ -53,6 +53,22 @@ export const Header: React.FC = () => {
   }, []);
 
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMobileMenuOpen]);
+
   const navLinks = [
     { label: "Home", href: pathname === "/" ? "#home" : "/" },
     { label: "About", href: "/about" },
@@ -86,23 +102,23 @@ export const Header: React.FC = () => {
         }
       }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-black/5 ${
-        isScrolled ? "py-3 bg-white/95 shadow-md shadow-black/[0.03] backdrop-blur-md" : "py-5 bg-white/80 backdrop-blur-sm"
+        isScrolled ? "py-3 bg-white/95 shadow-md shadow-black/[0.03] backdrop-blur-md" : "py-3.5 sm:py-5 bg-white/85 backdrop-blur-sm"
       } ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"}`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2">
         {/* Logo */}
-        <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-4 group">
-          <div className="w-14 h-14 relative flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+        <Link href="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2.5 sm:gap-4 group min-w-0">
+          <div className="w-10 h-10 sm:w-14 sm:h-14 relative flex-shrink-0 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
             <Image
               src="/assets/current_logo.png"
               alt="Centre for Peace Praxis Logo"
               fill
-              sizes="56px"
+              sizes="(max-width: 640px) 40px, 56px"
               className="object-contain"
               priority
             />
           </div>
-          <div className="font-serif text-2xl font-bold tracking-tight text-dark transition-colors duration-300">
+          <div className="font-serif text-lg sm:text-2xl font-bold tracking-tight text-dark transition-colors duration-300 truncate">
             Centre for <span className="text-primary">Peace Praxis</span>
           </div>
         </Link>
@@ -150,10 +166,19 @@ export const Header: React.FC = () => {
         </button>
       </div>
 
+      {/* Mobile Drawer Backdrop */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-x-0 top-full h-screen bg-black/30 backdrop-blur-[2px] z-30 md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Mobile Drawer Navigation */}
       <div
-        className={`fixed top-[97px] right-0 bottom-0 w-72 bg-white border-l border-black/5 shadow-2xl z-40 transition-transform duration-300 md:hidden ${
-          isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-full right-0 h-[calc(100dvh-100%)] w-72 max-w-[85vw] bg-white border-l border-t border-black/5 shadow-2xl z-40 transition-transform duration-300 md:hidden ${
+          isMobileMenuOpen ? "translate-x-0" : "translate-x-full pointer-events-none"
         }`}
       >
         <div className="flex flex-col p-6 gap-6 h-full overflow-y-auto">

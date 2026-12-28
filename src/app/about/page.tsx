@@ -173,10 +173,10 @@ const STRATEGIC_PLAN = [
   return (
     <>
       <Header />
-      <main className="flex-grow pt-[97px]">
+      <main className="flex-grow pt-[68px] sm:pt-[97px]">
         {/* Page Header */}
         <section
-          className="relative w-full flex flex-col justify-center items-center px-6 text-center text-white overflow-hidden isolate min-h-[300px]"
+          className="relative w-full flex flex-col justify-center items-center py-14 sm:py-20 px-4 sm:px-6 text-center text-white overflow-hidden isolate min-h-[260px] sm:min-h-[300px]"
           style={{ aspectRatio: aspectRatio }}
         >
           {/* Main image: resizes dynamically to fit aspect ratio */}
@@ -203,25 +203,25 @@ const STRATEGIC_PLAN = [
             }}
           />
 
-          <div className="max-w-4xl mx-auto flex flex-col gap-4">
-            <h1 className="text-4xl sm:text-5xl font-display font-bold text-white tracking-tight">
+          <div className="max-w-4xl mx-auto flex flex-col gap-3 sm:gap-4">
+            <h1 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
               About Us
             </h1>
-            <p className="text-lg text-white/80 font-light max-w-xl mx-auto">
+            <p className="text-base sm:text-lg text-white/80 font-light max-w-xl mx-auto">
               Our journey towards a more peaceful, just, and resilient world.
             </p>
           </div>
         </section>
 
         {/* Content Section */}
-        <section className="py-24 px-6 bg-white">
-          <div className="max-w-7xl mx-auto flex flex-col gap-24">
+        <section className="py-14 sm:py-24 px-4 sm:px-6 bg-white">
+          <div className="max-w-7xl mx-auto flex flex-col gap-14 sm:gap-24">
             
             {/* Story */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center">
+              <div className="flex flex-col gap-5 sm:gap-6">
                 <span className="text-xs font-bold uppercase tracking-wider text-accent">Who We Are</span>
-                <h2 className="text-3xl font-display font-bold text-dark">
+                <h2 className="text-2xl sm:text-3xl font-display font-bold text-dark">
                   {content.storyTitle}
                 </h2>
                 <div className="h-1 bg-accent w-12" />
@@ -299,25 +299,25 @@ const STRATEGIC_PLAN = [
         </section>
 
         {/* Christites for Peace Section */}
-        <section id="christites" className="py-24 px-6 bg-light/30 border-t border-black/5">
-          <div className="max-w-7xl mx-auto flex flex-col gap-16 animate-fade-in-up">
+        <section id="christites" className="py-14 sm:py-24 px-4 sm:px-6 bg-light/30 border-t border-black/5">
+          <div className="max-w-7xl mx-auto flex flex-col gap-12 sm:gap-16 animate-fade-in-up">
             
             {/* Title Block */}
             <div className="text-center max-w-3xl mx-auto">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">Student Representative Program</span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark mt-2 mb-6">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-dark mt-2 mb-4 sm:mb-6">
                 Christites for Peace
               </h2>
               <div className="h-1 bg-accent w-12 mx-auto mb-6" />
-              <p className="text-dark/90 text-base sm:text-lg font-semibold leading-relaxed">
+              <p className="text-dark/90 text-sm sm:text-lg font-semibold leading-relaxed">
                 Inaugurated on the <span className="text-primary font-bold">16th of August 2023</span>, the Centre for Peace Praxis plans to select student members for the Centre and train them in the foundations of peacebuilding. The finalised members will become the University&apos;s representatives for peace initiatives.
               </p>
             </div>
 
             {/* About the Centre & UN Quote Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch mt-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-stretch mt-2 sm:mt-4">
               {/* Left Column - Narrative */}
-              <div className="flex flex-col justify-center gap-6 text-gray-text text-[15px] sm:text-base leading-relaxed text-justify">
+              <div className="flex flex-col justify-center gap-5 sm:gap-6 text-gray-text text-[15px] sm:text-base leading-relaxed text-left sm:text-justify">
                 <p>
                   The well-being of any society is hugely determined by the ways in which it addresses its conflicts &mdash; both internal and external &mdash; and promotes a culture of peace. While all societies aspire for it, peace is often elusive. It requires sustained and strategic efforts where all members gain the realisation that peace is a necessity and that they ought to work for the common good. The Peace Centre at CHRIST (Deemed to be University) envisions itself to be a catalyst in such contexts.
                 </p>
@@ -359,7 +359,7 @@ const STRATEGIC_PLAN = [
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                 {/* Large featured image */}
                 <div className="col-span-2 row-span-2 group relative overflow-hidden rounded-2xl shadow-md border border-black/5">
-                  <div className="relative w-full h-full" style={{ minHeight: "340px" }}>
+                  <div className="relative w-full h-full min-h-[220px] sm:min-h-[340px]">
                     <Image
                       src="/assets/inaugration/IMG-20230819-WA0025.jpg"
                       alt="Inauguration ceremony — Centre for Peace Praxis"
@@ -470,11 +470,11 @@ const STRATEGIC_PLAN = [
         </section>
 
         {/* Strategic Plan Section */}
-        <section id="strategic-plan" className="py-24 px-6 bg-white border-t border-black/5 animate-fade-in-up">
+        <section id="strategic-plan" className="py-14 sm:py-24 px-4 sm:px-6 bg-white border-t border-black/5 animate-fade-in-up">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">Roadmaps & Goals</span>
-              <h2 className="text-3xl sm:text-4xl font-display font-bold text-dark mt-2">
+              <h2 className="text-2xl sm:text-4xl font-display font-bold text-dark mt-2">
                 Strategic Plan 2025-2026
               </h2>
               <div className="h-1 bg-accent w-12 mx-auto mt-4" />
@@ -516,7 +516,31 @@ const STRATEGIC_PLAN = [
                       {sub.title}
                     </h4>
                     
-                    <div className="overflow-x-auto">
+                    {/* Mobile Goal Cards */}
+                    <div className="flex flex-col gap-4 md:hidden">
+                      {sub.goals.map((goal, gIdx) => (
+                        <div key={gIdx} className="bg-white rounded-xl p-4 border border-black/5 shadow-xs space-y-3">
+                          <h5 className="font-semibold text-sm text-dark leading-snug">{goal.title}</h5>
+                          <div className="space-y-2 text-xs text-gray-text">
+                            <div>
+                              <span className="block font-display font-bold uppercase tracking-wider text-[10px] text-dark/60 mb-0.5">Action Plan</span>
+                              <p className="leading-relaxed">{goal.actionPlan}</p>
+                            </div>
+                            <div>
+                              <span className="block font-display font-bold uppercase tracking-wider text-[10px] text-dark/60 mb-0.5">Performance Indicators</span>
+                              <p className="leading-relaxed">{goal.indicators}</p>
+                            </div>
+                            <div>
+                              <span className="block font-display font-bold uppercase tracking-wider text-[10px] text-dark/60 mb-0.5">Targets</span>
+                              <p className="leading-relaxed font-semibold text-primary">{goal.target}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Desktop Table */}
+                    <div className="hidden md:block overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs md:text-sm">
                         <thead>
                           <tr className="border-b border-black/10 text-dark font-bold">

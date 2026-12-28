@@ -30,9 +30,9 @@ export default function TeamPage() {
   return (
     <>
       <Header />
-      <main className="flex-grow pt-[97px] bg-[#fcfcfc]">
+      <main className="flex-grow pt-[68px] sm:pt-[97px] bg-[#fcfcfc]">
         {/* Page Header */}
-        <section className="relative w-full flex flex-col justify-center items-center py-14 sm:py-16 px-6 text-center text-white overflow-hidden isolate">
+        <section className="relative w-full flex flex-col justify-center items-center py-12 sm:py-16 px-4 sm:px-6 text-center text-white overflow-hidden isolate">
           <div className="absolute inset-0 -z-10">
             <Image
               src="/assets/volunteer_group.jpg"
@@ -49,24 +49,24 @@ export default function TeamPage() {
               backgroundImage: `linear-gradient(135deg, rgba(26, 95, 122, 0.9), rgba(42, 157, 143, 0.85))`
             }}
           />
-          <div className="max-w-4xl mx-auto flex flex-col gap-4">
-            <h1 className="text-4xl sm:text-5xl font-display font-bold text-white tracking-tight">
+          <div className="max-w-4xl mx-auto flex flex-col gap-3 sm:gap-4">
+            <h1 className="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
               Our Team
             </h1>
-            <p className="text-lg text-white/80 font-light max-w-xl mx-auto">
+            <p className="text-base sm:text-lg text-white/80 font-light max-w-xl mx-auto">
               The dedicated educators, students, and alumni behind our praxis.
             </p>
           </div>
         </section>
 
         {/* Tab selection */}
-        <section className="pt-12 px-6 max-w-7xl mx-auto">
-          <div className="flex flex-wrap gap-3 justify-center border-b border-black/5 pb-6">
+        <section className="pt-8 sm:pt-12 px-4 sm:px-6 max-w-7xl mx-auto">
+          <div className="flex flex-wrap gap-2.5 sm:gap-3 justify-center border-b border-black/5 pb-5 sm:pb-6">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`text-sm px-5 py-2.5 rounded-xl border font-semibold transition-all duration-300 ${
+                className={`text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl border font-semibold transition-all duration-300 ${
                   activeCategory === cat
                     ? "bg-primary text-white border-primary shadow-lg shadow-primary/15"
                     : "bg-white border-black/5 text-gray-500 hover:border-primary/30 hover:text-primary"
@@ -79,9 +79,9 @@ export default function TeamPage() {
         </section>
 
         {/* Members rendering grid */}
-        <section className="py-16 px-6 max-w-7xl mx-auto min-h-[50vh]">
+        <section className="py-10 sm:py-16 px-4 sm:px-6 max-w-7xl mx-auto min-h-[50vh]">
           {activeCategory === "Faculty Advisors" && (
-            <div className="space-y-12">
+            <div className="space-y-8 sm:space-y-12">
               <div className="text-center max-w-xl mx-auto">
                 <h2 className="text-2xl sm:text-3xl font-display font-bold text-dark mb-2">
                   Faculty Advisors
@@ -90,11 +90,11 @@ export default function TeamPage() {
                 <div className="h-1 bg-accent w-12 mx-auto mt-4" />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-8">
                 {faculties.map((f, idx) => (
                   <Card key={idx} className="hover:-translate-y-2 transition-all duration-300 flex flex-col h-full justify-between border border-black/5">
                     <div>
-                      <div className="h-64 bg-light overflow-hidden relative">
+                      <div className="aspect-square sm:aspect-auto sm:h-64 bg-light overflow-hidden relative">
                         {f.image ? (
                           <Image
                             src={f.image}
@@ -155,11 +155,11 @@ export default function TeamPage() {
                   <span className="block text-center text-base sm:text-lg font-display font-bold uppercase tracking-wider text-accent">
                     Leadership & Coordination
                   </span>
-                  <div className="flex flex-wrap gap-8 justify-center">
+                  <div className="flex flex-wrap gap-5 sm:gap-8 justify-center">
                     {students.filter(s => s.isCoordinator).map((s, idx) => (
                       <div key={idx} className="w-full max-w-sm">
                         <Card className="border border-black/5 hover:-translate-y-2 transition-all duration-300">
-                          <div className="h-80 relative overflow-hidden bg-primary/10">
+                          <div className="aspect-square sm:aspect-auto sm:h-80 relative overflow-hidden bg-primary/10">
                             {s.image ? (
                               <Image
                                 src={s.image}
@@ -238,11 +238,11 @@ export default function TeamPage() {
                     {section.title}
                   </span>
 
-                  <div className="flex flex-wrap justify-center gap-8">
+                  <div className="flex flex-wrap justify-center gap-5 sm:gap-8">
                     {section.items.map((s, idx) => (
                       <Card key={idx} className="w-full sm:w-[calc(50%-1rem)] md:w-[calc(33.333%-1.34rem)] lg:w-[calc(25%-1.5rem)] hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between border border-black/5">
                         <div>
-                          <div className="h-56 bg-light overflow-hidden relative">
+                          <div className="aspect-square sm:aspect-auto sm:h-56 bg-light overflow-hidden relative">
                             {s.image ? (
                               <Image
                                 src={s.image}

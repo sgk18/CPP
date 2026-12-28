@@ -10,23 +10,23 @@ export default function DirectorsNote() {
   return (
     <>
       <Header />
-      <main className="flex-grow pt-[97px] bg-[#fcfcfc]">
-        <section className="py-20 px-6">
+      <main className="flex-grow pt-[68px] sm:pt-[97px] bg-[#fcfcfc]">
+        <section className="py-12 sm:py-20 px-4 sm:px-6">
           <div className="max-w-4xl mx-auto">
             {/* Header */}
-            <div className="text-center mb-16">
+            <div className="text-center mb-10 sm:mb-16">
               <span className="text-xs font-bold uppercase tracking-wider text-accent">Editorial</span>
-              <h1 className="text-3xl sm:text-4xl font-display font-bold text-dark mt-2 mb-4">
+              <h1 className="text-2xl sm:text-4xl font-display font-bold text-dark mt-2 mb-4">
                 Director’s Note
               </h1>
-              <h2 className="text-xl sm:text-2xl font-display font-light text-primary italic">
+              <h2 className="text-lg sm:text-2xl font-display font-light text-primary italic">
                 “The Hard Road to Peace: Necessary and Possible”
               </h2>
               <div className="h-1 bg-accent w-12 mx-auto mt-6" />
             </div>
 
             {/* Note Content */}
-            <div className="prose max-w-none text-gray-text leading-relaxed text-[15px] sm:text-base flex flex-col gap-6 text-justify">
+            <div className="prose max-w-none text-gray-text leading-relaxed text-[15px] sm:text-base flex flex-col gap-5 sm:gap-6 text-left sm:text-justify">
               
               {/* Responsive photo */}
               <div className="w-full max-w-[320px] mb-6 mx-auto self-center relative group">
