@@ -30,7 +30,7 @@ export const faculties: Faculty[] = [
     role: "Professor",
     department: "Computer Science",
     campus: "Bangalore Campus",
-    image: "https://ui-avatars.com/api/?name=Dr+Rohini+V&background=1a5f7a&color=fff&size=512",
+    image: "/assets/dr_rohini_v4.jpg",
     link: "https://christuniversity.in/dept/faculty-details/MTk2/NjI="
   }
 ];
@@ -48,7 +48,7 @@ export const students: Student[] = [
     name: "Elisa Chrisilda Joy",
     role: "Student Coordinator",
     class: "Centre for Peace Praxis",
-    image: "",
+    image: "/assets/elisa_chrisilda_joy.jpg",
     isCoordinator: true
   },
   // Core Team Heads

@@ -121,7 +121,7 @@ const DEFAULT_CONTENT = {
   coordinator2Image: "/assets/abishek_chetty.jpg",
   coordinator3Name: "Elisa Chrisilda Joy",
   coordinator3Role: "Student Coordinator, Centre for Peace Praxis",
-  coordinator3Image: "",
+  coordinator3Image: "/assets/elisa_chrisilda_joy.jpg",
   volunteerFormLink: "https://docs.google.com/forms/d/e/1FAIpQLScmjweCQfwquN_aHSy9Tz_DkvodQwyqULN-3AQ19-SfWxP2Lw/viewform?usp=sf_link"
 };
 
